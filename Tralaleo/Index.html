@@ -2,42 +2,66 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>Tralaleo</title>
+  <title>Mini Trello</title>
+
   <link rel="stylesheet" href="css/style.css">
+
 </head>
+
 <body>
 
-<header>
-  <div class="left">
-    <h1>Kanban</h1>
-  </div>
-  <div class="board-select">
-    <label for="boardSelect">Board:</label>
+  <!-- HEADER -->
+  <header>
     <select id="boardSelect"></select>
-    <input id="newBoardName" class="board-name-input" type="text" placeholder="New board name">
-    <button id="addBoardBtn" class="btn-primary">Add board</button>
-    <button id="deleteBoardBtn" class="btn-danger">Delete board</button>
+
+    <input id="newBoardName" type="text" placeholder="New board name">
+    <button id="addBoardBtn">Add Board</button>
+    <button id="deleteBoardBtn" style="background:#e74c3c;">Delete Board</button>
+  </header>
+
+  <!-- MAIN BOARD AREA -->
+  <div id="boardContainer"></div>
+
+  <!-- Card Editing Modal -->
+<div id="modalOverlay" class="modal-overlay" style="display:none;">
+  <div class="modal">
+    <h2>Edit Card</h2>
+
+    <label>Title:</label>
+    <input id="modalTitle" type="text" class="modal-input">
+
+    <label>Description:</label>
+    <textarea id="modalDesc" class="modal-textarea"></textarea>
+
+    <div class="modal-buttons">
+      <button id="modalSave" class="btn-primary">Save</button>
+      <button id="modalCancel" class="btn-secondary">Cancel</button>
+    </div>
   </div>
-</header>
+</div>
 
-<main id="boardContainer"></main>
 
- <!-- LOAD JS IN CORRECT ORDER (critical) -->
-  <script src="js/state.js"></script>
-  <script src="js/storage.js"></script>
-  <script src="js/ids.js"></script>
+  <!-- LOAD JS IN CORRECT ORDER (critical) -->
+<script src="js/state.js"></script>
+<script src="js/storage.js"></script>
+<script src="js/ids.js"></script>
 
-  <script src="js/boards.js"></script>
-  <script src="js/columns.js"></script>
-  <script src="js/cards.js"></script>
+<script src="js/boards.js"></script>
+<script src="js/columns.js"></script>
+<script src="js/cards.js"></script>
 
-  <script src="js/renderSelect.js"></script>
-  <script src="js/renderCard.js"></script>
-  <script src="js/renderBoard.js"></script>
+<!-- modal.js must come BEFORE renderCard.js -->
+<script src="js/modal.js"></script>
 
-  <script src="js/drag.js"></script>
-  <script src="js/events.js"></script>
+<script src="js/renderSelect.js"></script>
+<script src="js/renderCard.js"></script>
+<script src="js/renderBoard.js"></script>
 
-  <script src="js/app.js"></script>
+<script src="js/drag.js"></script>
+<script src="js/events.js"></script>
+
+<script src="js/app.js"></script>
+
+
 </body>
 </html>
