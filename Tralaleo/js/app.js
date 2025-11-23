@@ -1,0 +1,3 @@
+loadBoards();
+renderBoardSelect();
+renderCurrentBoard();

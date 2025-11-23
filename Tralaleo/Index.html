@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Tralaleo</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header>
+  <div class="left">
+    <h1>Kanban</h1>
+  </div>
+  <div class="board-select">
+    <label for="boardSelect">Board:</label>
+    <select id="boardSelect"></select>
+    <input id="newBoardName" class="board-name-input" type="text" placeholder="New board name">
+    <button id="addBoardBtn" class="btn-primary">Add board</button>
+    <button id="deleteBoardBtn" class="btn-danger">Delete board</button>
+  </div>
+</header>
+
+<main id="boardContainer"></main>
+
+ <!-- LOAD JS IN CORRECT ORDER (critical) -->
+  <script src="js/state.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/ids.js"></script>
+
+  <script src="js/boards.js"></script>
+  <script src="js/columns.js"></script>
+  <script src="js/cards.js"></script>
+
+  <script src="js/renderSelect.js"></script>
+  <script src="js/renderCard.js"></script>
+  <script src="js/renderBoard.js"></script>
+
+  <script src="js/drag.js"></script>
+  <script src="js/events.js"></script>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
