@@ -1,3 +1,5 @@
+
+
 function handleDragStart(e) {
   dragState.cardId = this.dataset.cardId;
   dragState.fromColumnId = this.dataset.columnId;
@@ -30,6 +32,14 @@ function handleDrop(e) {
   const cardId = dragState.cardId;
   const fromColumnId = dragState.fromColumnId;
 
+  const board = getCurrentBoard();
+  if (!board) return;
+
+  const fromCol = board.columns.find(c => c.id === fromColumnId);
+  const toCol = board.columns.find(c => c.id === toColumnId);
+  if (!fromCol || !fromCol.cards || !toCol) return;
+
+  toCol.cards = toCol.cards || [];
   const cards = Array.from(this.querySelectorAll('.card'));
   let toIndex = cards.length;
   const mouseY = e.clientY;

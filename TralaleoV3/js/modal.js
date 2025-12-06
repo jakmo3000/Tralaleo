@@ -1,95 +1,127 @@
 // ===========================================================
-//   CARD MODAL (ADD + EDIT)
+//   CARD MODAL (ADD + EDIT)
 // ===========================================================
 
-let modalCard = null;          // null = adding new card, non-null = editing
-let creatingColumnId = null;   // which column to add a new card into
+let modalCard = null;          // null = adding new card, non-null = editing
+let creatingColumnId = null;   // which column to add a new card into
 
 // Modal elements
-const modalOverlay = document.getElementById('modalOverlay');
-const modalHeader  = document.getElementById('modalHeader'); // IMPORTANT
-const modalTitle   = document.getElementById('modalTitle');
-const modalDesc    = document.getElementById('modalDesc');
-const modalSave    = document.getElementById('modalSave');
-const modalCancel  = document.getElementById('modalCancel');
+const modalOverlay  = document.getElementById('modalOverlay');
+// FIX: modalHeader now acts as the editable title input field
+const modalHeader   = document.getElementById('modalHeader'); 
+// FIX: modalTitle is removed from HTML, so we remove the reference here
+// const modalTitle   = document.getElementById('modalTitle');
+const modalDesc     = document.getElementById('modalDesc');
+const modalSave     = document.getElementById('modalSave');
+const modalCancel   = document.getElementById('modalCancel');
+// NEW: Delete button
+const modalDelete   = document.getElementById('modalDelete'); 
 
 // -----------------------------------------------------------
-//   OPEN MODAL TO CREATE NEW CARD
+//   OPEN MODAL TO CREATE NEW CARD
 // -----------------------------------------------------------
 function openNewCardModal(columnId) {
-  modalCard = null;                 // signals ADD mode
-  creatingColumnId = columnId;
+  modalCard = null;                 // signals ADD mode
+  creatingColumnId = columnId;
 
-  modalHeader.textContent = "Add Card";
-  modalTitle.value = "";
-  modalDesc.value = "";
+  // FIX: Use modalHeader for title input
+  modalHeader.value = ""; 
+  modalHeader.placeholder = "Enter card title...";
+  modalDesc.value = "";
 
-  modalOverlay.style.display = "flex";
+  // Hide Delete button when adding a new card
+  modalDelete.style.display = "none";
+
+  modalOverlay.style.display = "flex";
 }
 
 // -----------------------------------------------------------
-//   OPEN MODAL TO EDIT EXISTING CARD
+//   OPEN MODAL TO EDIT EXISTING CARD
 // -----------------------------------------------------------
 function openCardModal(card) {
-  modalCard = card;                 // signals EDIT mode
-  creatingColumnId = null;
+  // NOTE: The card object passed here now includes card.columnId
+  modalCard = card;                 // signals EDIT mode
+  creatingColumnId = null;
 
-  modalHeader.textContent = "Edit Card";
-  modalTitle.value = card.title;
-  modalDesc.value = card.description || "";
+  // FIX: Use modalHeader for title input
+  modalHeader.value = card.title;
+  modalHeader.placeholder = "Card Title";
+  modalDesc.value = card.description || "";
 
-  modalOverlay.style.display = "flex";
+  // Show Delete button in edit mode
+  modalDelete.style.display = "inline-block";
+
+  modalOverlay.style.display = "flex";
 }
 
 // -----------------------------------------------------------
-//   CLOSE MODAL
+//   CLOSE MODAL
 // -----------------------------------------------------------
 function closeCardModal() {
-  modalOverlay.style.display = "none";
-  modalCard = null;
-  creatingColumnId = null;
+  modalOverlay.style.display = "none";
+  modalCard = null;
+  creatingColumnId = null;
 }
 
 // -----------------------------------------------------------
-//   SAVE BUTTON HANDLER (ADD OR EDIT)
+//   SAVE BUTTON HANDLER (ADD OR EDIT)
 // -----------------------------------------------------------
 modalSave.addEventListener('click', () => {
-  const title = modalTitle.value.trim();
-  const desc  = modalDesc.value.trim();
+  // FIX: Use modalHeader.value for the title
+  const title = modalHeader.value.trim();
+  const desc  = modalDesc.value.trim();
 
-  // ADDING A NEW CARD
-  if (modalCard === null) {
-    addCard(creatingColumnId, title, desc);
-  }
+  // Prevent saving if title is empty
+  if (!title) {
+    alert("Please enter a title for the card.");
+    return;
+  }
 
-  // EDITING EXISTING CARD
-  else {
-    modalCard.title = title || "Untitled card";
-    modalCard.description = desc;
-    saveBoards();
-    renderCurrentBoard();
-  }
+  // ADDING A NEW CARD
+  if (modalCard === null) {
+    addCard(creatingColumnId, title, desc);
+  }
 
-  closeCardModal();
+  // EDITING EXISTING CARD
+  else {
+    modalCard.title = title;
+    modalCard.description = desc;
+    saveBoards();
+    renderCurrentBoard();
+  }
+
+  closeCardModal();
 });
 
 // -----------------------------------------------------------
-//   CANCEL BUTTON
+//   DELETE BUTTON HANDLER
+// -----------------------------------------------------------
+modalDelete.addEventListener('click', () => {
+  // This button is only visible in EDIT mode (modalCard is not null)
+  if (modalCard && confirm(`Are you sure you want to delete the card: "${modalCard.title}"?`)) {
+    // We use the columnId that was passed to openCardModal() from renderCard
+    deleteCard(modalCard.columnId, modalCard.id); 
+    closeCardModal();
+  }
+});
+
+// -----------------------------------------------------------
+//   CANCEL BUTTON
 // -----------------------------------------------------------
 modalCancel.addEventListener('click', closeCardModal);
 
 // -----------------------------------------------------------
-//   CLICK OUTSIDE TO CLOSE
+//   CLICK OUTSIDE TO CLOSE
 // -----------------------------------------------------------
 modalOverlay.addEventListener('click', e => {
-  if (e.target === modalOverlay) closeCardModal();
+  if (e.target === modalOverlay) closeCardModal();
 });
 
 // -----------------------------------------------------------
-//   ESC KEY TO CLOSE
+//   ESC KEY TO CLOSE
 // -----------------------------------------------------------
 document.addEventListener('keydown', e => {
-  if (e.key === "Escape" && modalOverlay.style.display === "flex") {
-    closeCardModal();
-  }
+  if (e.key === "Escape" && modalOverlay.style.display === "flex") {
+    closeCardModal();
+  }
 });

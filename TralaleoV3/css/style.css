@@ -1,433 +1,544 @@
 /* ========================== */
-/*       GLOBAL RESET         */
+/*       COLOR PALETTE        */
+/* ========================== */
+:root {
+    /* Tralaleo Shark Colors */
+    --color-primary-blue: #0079bf; /* Trello/Shark Blue */
+    --color-header-dark: #026aa7; /* Darker Blue for Header Distinction */
+    --color-secondary-white: #ffffff; /* Card/Modal background */
+    --color-text-dark: #172b4d; /* Dark text for contrast */
+    --color-text-light: #f4f5f7; /* Light text on dark background */
+    --color-background-board: #0079bf; /* Board background color (same as primary blue, like Trello) */
+    --color-background-main: #f4f5f7; /* Main body background (light grey) */
+    
+    /* Functional Colors */
+    --color-accent-red: #eb5a46; /* Shark Shoe Red for Danger/Delete */
+    --color-accent-green: #61bd4f; /* Success/Save */
+    --color-accent-grey: #6b778c; /* Secondary/Cancel/Borders */
+    
+    /* Column Color */
+    --color-column-bg: #ebecf0; /* Light grey column background */
+
+    /* New Dragging Color */
+    --color-dragging-placeholder: #5ba4cf; 
+}
+
+/* ========================== */
+/*       GLOBAL RESET         */
 /* ========================== */
 * {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Noto Sans', 'Ubuntu', 'Droid Sans', 'Helvetica Neue', sans-serif;
 }
 
 body {
-  background: #f3f4f6;
-  color: #111827;
-  height: 100vh;
-  display: flex;
-  flex-direction: column;
+    background: var(--color-background-main);
+    color: var(--color-text-dark);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
 }
 
-/* ========================== */
-/*           HEADER           */
-/* ========================== */
-header {
-  padding: 10px 16px;
-  background: #111827;
-  color: #f9fafb;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
+/* Base button/select styling */
+.btn, 
+select, 
+input[type="text"], 
+.modal-title-input, /* Include the new modal input style here */
+textarea {
+    font-size: 14px;
+    border-radius: 3px;
+    padding: 6px 12px;
+    border: none;
+    cursor: pointer;
+    font-weight: 400;
+    transition: background-color 0.1s ease;
 }
 
-header .left {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-header h1 {
-  font-size: 18px;
-  font-weight: 600;
-}
-
-header input,
-header button,
-header select {
-  font-size: 14px;
-}
-
-.board-select {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.board-select select {
-  padding: 4px 6px;
-  border-radius: 4px;
-  border: 1px solid #4b5563;
-  background: #111827;
-  color: #f9fafb;
-}
-
-.board-select button {
-  padding: 4px 8px;
-  border-radius: 4px;
-  border: none;
-  cursor: pointer;
-  font-weight: 500;
-}
-
+/* Button Classes */
 .btn-primary {
-  background: #2563eb;
-  color: #f9fafb;
+    background: var(--color-primary-blue);
+    color: var(--color-text-light);
 }
 
 .btn-primary:hover {
-  background: #1d4ed8;
+    background: #026aa7; 
 }
 
 .btn-danger {
-  background: #b91c1c;
-  color: #f9fafb;
+    background: var(--color-accent-red);
+    color: var(--color-text-light);
 }
 
 .btn-danger:hover {
-  background: #991b1b;
+    background: #cf513d;
 }
 
 .btn-secondary {
-  background: #4b5563;
-  color: #f9fafb;
+    background: var(--color-accent-grey);
+    color: var(--color-text-light);
 }
 
 .btn-secondary:hover {
-  background: #374151;
+    background: #5e6b82;
 }
 
-.board-name-input {
-  padding: 4px 6px;
-  border-radius: 4px;
-  border: 1px solid #4b5563;
-  background: #030712;
-  color: #e5e7eb;
+.btn-success { /* Used only for modal Save */
+    background: var(--color-accent-green);
+    color: var(--color-text-light);
+}
+
+.btn-success:hover {
+    background: #51a740;
+}
+
+.btn-cancel { /* Used for modal Cancel */
+    background: var(--color-secondary-white);
+    color: var(--color-text-dark);
+    border: 1px solid var(--color-accent-grey);
+}
+
+.btn-cancel:hover {
+    background: #e6e8eb;
+}
+
+.btn-export, .btn-import { 
+    background: rgba(255, 255, 255, 0.15); 
+    color: var(--color-text-light);
+    padding: 4px 8px;
+    font-size: 13px;
+}
+
+.btn-export:hover, .btn-import:hover {
+    background: rgba(255, 255, 255, 0.3);
 }
 
 /* ========================== */
-/*        BOARD LAYOUT        */
+/*           HEADER           */
 /* ========================== */
-main,
+#mainHeader {
+    background: var(--color-header-dark); 
+    color: var(--color-text-light);
+    padding: 8px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.header-left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.header-icon {
+    width: 48px; 
+    height: 48px;
+    border-radius: 3px;
+    vertical-align: middle;
+}
+
+.app-title {
+    font-size: 20px;
+    font-weight: 600;
+}
+
+.header-controls {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+}
+
+.board-actions {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+.export-import-controls {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+}
+
+/* Dropdown visibility */
+.board-select-dropdown {
+    color: var(--color-text-dark); 
+    background: var(--color-secondary-white); 
+    padding: 6px 10px;
+    border-radius: 3px;
+    border: none;
+    cursor: pointer;
+}
+
+.board-select-dropdown option {
+    color: var(--color-text-dark);
+    background: var(--color-secondary-white);
+}
+
+/* ========================== */
+/*        BOARD LAYOUT        */
+/* ========================== */
 #boardContainer {
-  flex: 1;
-  display: flex;
-  flex-direction: row;
-  overflow-x: auto;
-  padding: 12px;
-  gap: 12px;
-  align-items: flex-start;
+    flex: 1;
+    display: flex;
+    flex-direction: row;
+    overflow-x: auto;
+    padding: 8px;
+    gap: 8px;
+    align-items: flex-start;
+    background: var(--color-background-board); 
 }
 
 /* ========================== */
-/*           COLUMNS          */
+/*           COLUMNS          */
 /* ========================== */
 .column {
-  background: #e5e7eb;
-  border-radius: 8px;
-  padding: 8px;
-  min-width: 260px;
-  max-width: 260px;
-  display: flex;
-  flex-direction: column;
-  max-height: calc(100vh - 70px);
-  flex-shrink: 0;
+    background: var(--color-column-bg);
+    border-radius: 3px;
+    padding: 8px;
+    min-width: 272px; 
+    max-width: 272px;
+    display: flex;
+    flex-direction: column;
+    max-height: calc(100vh - 56px); 
+    flex-shrink: 0;
+    box-shadow: 0 1px 0 rgba(9, 30, 66, 0.25); 
+    cursor: grab;
 }
 
 .column-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
 }
 
 .column-title {
-  font-size: 14px;
-  font-weight: 600;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--color-text-dark);
+    padding: 4px 8px; 
 }
 
+.column-title-input {
+    font-size: 16px;
+    font-weight: 600;
+    padding: 4px 8px;
+    border: 1px solid var(--color-primary-blue);
+    border-radius: 3px;
+    background: var(--color-secondary-white);
+    color: var(--color-text-dark);
+    width: calc(100% - 30px); 
+}
+
+/* Column Header Button Styles (Delete button for column) */
 .column-header button {
-  border: none;
-  background: transparent;
-  cursor: pointer;
-  font-size: 16px;
-  line-height: 1;
-  padding: 2px 5px;
-  border-radius: 4px;
-  color: #6b7280;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    font-size: 18px;
+    line-height: 1;
+    padding: 4px 6px;
+    border-radius: 3px;
+    color: var(--color-text-dark);
+    opacity: 0.6;
 }
 
 .column-header button:hover {
-  background: rgba(0, 0, 0, 0.05);
-  color: #ef4444;
+    background: rgba(9, 30, 66, 0.08);
+    color: var(--color-accent-red);
+    opacity: 1;
 }
 
 /* ========================== */
-/*            CARDS           */
+/*       COLUMN DRAGGING      */
+/* ========================== */
+.column.dragging {
+    opacity: 0.5;
+    transform: rotate(1deg); 
+}
+
+.column-placeholder {
+    min-width: 272px; 
+    max-width: 272px;
+    background: var(--color-dragging-placeholder); 
+    border-radius: 3px;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    transition: all 0.1s ease-in-out; 
+    flex-shrink: 0;
+}
+
+/* ========================== */
+/*            CARDS           */
 /* ========================== */
 .cards {
-  flex: 1;
-  overflow-y: auto;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  padding-right: 4px;
+    flex: 1;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding-right: 4px; 
 }
 
 .cards.drop-target {
-  outline: 2px dashed #3b82f6;
-  outline-offset: -4px;
-  background: rgba(59, 130, 246, 0.06);
+    outline: 2px dashed #4c99b8; 
+    outline-offset: -4px;
+    background: rgba(76, 153, 184, 0.1);
+    border-radius: 3px;
 }
 
 .card {
-  background: #f9fafb;
-  border-radius: 6px;
-  padding: 8px;
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
-  cursor: grab;
-  font-size: 14px;
+    background: var(--color-secondary-white);
+    border-radius: 3px;
+    padding: 8px;
+    box-shadow: 0 1px 0 rgba(9, 30, 66, 0.25);
+    cursor: pointer; 
+    font-size: 14px;
+    min-height: 30px; 
+    position: relative;
+}
+
+.card:hover {
+    background: #f4f5f7; 
 }
 
 .card:active {
-  cursor: grabbing;
+    cursor: grabbing;
+    box-shadow: 0 4px 8px rgba(9, 30, 66, 0.15);
+    transform: rotate(1deg); 
 }
 
 .card-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 4px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 4px;
 }
 
 .card-title {
-  font-weight: 500;
-  word-break: break-word;
+    font-weight: 500;
+    word-break: break-word;
+    color: var(--color-text-dark);
+    display: flex; 
+    align-items: center;
 }
 
+/* Card Delete Button (visible on hover) */
+.card-delete-btn {
+    position: absolute;
+    top: 2px;
+    right: 2px;
+    background: rgba(9, 30, 66, 0.08); 
+    color: var(--color-accent-red);
+    border: none;
+    border-radius: 3px;
+    padding: 4px 6px;
+    font-size: 12px;
+    opacity: 0; 
+    transition: opacity 0.1s ease;
+    cursor: pointer;
+    font-weight: 500;
+}
+
+/* FIX: Target the correct class for hover visibility */
+.card:hover .card-delete-btn {
+    opacity: 1; 
+}
+
+/* Card Delete Button (used inside modal) - basic style */
 .card-delete {
-  border: none;
-  background: transparent;
-  cursor: pointer;
-  font-size: 14px;
-  line-height: 1;
-  padding: 0 4px;
-  border-radius: 4px;
-  color: #9ca3af;
+    opacity: 1;
+    color: var(--color-accent-red);
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    font-size: 14px;
+    line-height: 1;
+    padding: 0 4px;
+    border-radius: 3px;
 }
 
-.card-delete:hover {
-  background: rgba(0, 0, 0, 0.05);
-  color: #ef4444;
-}
-
-.card-desc {
-  font-size: 12px;
-  color: #4b5563;
-  margin-top: 4px;
-  white-space: pre-wrap;
-  word-break: break-word;
-}
-
-/* Toggle description */
-.card-toggle {
-  margin-top: 4px;
-  margin-bottom: 4px;
-  padding: 2px 4px;
-  font-size: 12px;
-  background: transparent;
-  border: none;
-  color: #2f80ed;
-  cursor: pointer;
-  text-align: left;
-}
-
-.card-toggle:hover {
-  text-decoration: underline;
-}
 
 /* ========================== */
-/*         ADD CARD           */
+/*         ADD CARD           */
 /* ========================== */
 .add-card-btn {
     width: 100%;
-    padding: 8px;
-    background: #3498db;
-    color: white;
+    padding: 8px 12px;
+    background: transparent;
+    color: var(--color-accent-grey);
     border: none;
-    border-radius: 4px;
+    border-radius: 3px;
     cursor: pointer;
-    margin-top: 8px;
+    margin-top: 4px;
+    text-align: left;
+    display: flex;
+    align-items: center;
+    gap: 4px;
 }
+
 .add-card-btn:hover {
-    background: #2980b9;
+    background: rgba(9, 30, 66, 0.08);
+    color: var(--color-text-dark);
+}
+.add-card-btn::before {
+    content: '+';
+    font-size: 16px;
+    line-height: 1;
 }
 
 
 /* ========================== */
-/*        ADD COLUMN          */
+/*        ADD COLUMN          */
 /* ========================== */
 .add-column {
-  min-width: 220px;
-  max-width: 220px;
-  border-radius: 8px;
-  border: 2px dashed #9ca3af;
-  padding: 8px;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  align-items: stretch;
-  justify-content: flex-start;
-  height: fit-content;
-  background: rgba(229, 231, 235, 0.6);
+    min-width: 272px;
+    max-width: 272px;
+    border-radius: 3px;
+    background: rgba(255, 255, 255, 0.24); 
+    padding: 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    align-items: stretch;
+    justify-content: flex-start;
+    height: fit-content;
+    flex-shrink: 0;
 }
 
 .add-column input {
-  padding: 4px 6px;
-  border-radius: 4px;
-  border: 1px solid #9ca3af;
-  font-size: 14px;
+    padding: 6px 8px;
+    border-radius: 3px;
+    border: none;
+    font-size: 14px;
+    background: var(--color-secondary-white);
+    color: var(--color-text-dark);
 }
 
+/* Column Add Button */
 .add-column button {
-  padding: 4px 8px;
-  border-radius: 4px;
-  border: none;
-  cursor: pointer;
-  background: #3b82f6;
-  color: #f9fafb;
-  font-size: 14px;
-  font-weight: 500;
-  align-self: flex-start;
+    padding: 6px 12px;
+    border-radius: 3px;
+    border: none;
+    cursor: pointer;
+    background: var(--color-primary-blue);
+    color: var(--color-text-light);
+    font-size: 14px;
+    font-weight: 500;
+    align-self: flex-start;
 }
 
 .add-column button:hover {
-  background: #2563eb;
+    background: #026aa7;
 }
 
 /* ========================== */
-/*       PLACEHOLDERS         */
+/*       PLACEHOLDERS         */
 /* ========================== */
 .empty-placeholder {
-  font-size: 12px;
-  color: #9ca3af;
-  padding: 4px;
+    font-size: 12px;
+    color: var(--color-accent-grey);
+    padding: 4px;
 }
 
 .no-board {
-  padding: 24px;
-  font-size: 14px;
-  color: #6b7280;
+    padding: 24px;
+    font-size: 16px;
+    color: var(--color-text-light);
+    font-weight: 500;
+    text-align: center;
+    width: 100%;
 }
 
 /* ========================== */
-/*      CARD EDIT MODAL       */
+/*      CARD EDIT MODAL       */
 /* ========================== */
 .modal-overlay {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background: rgba(0, 0, 0, 0.55);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  z-index: 5000;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.55);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 5000;
 }
 
 .modal {
-  background: #f9fafb;
-  padding: 20px;
-  width: 420px;
-  max-width: 95%;
-  border-radius: 10px;
-  box-shadow: 0 10px 30px rgba(0,0,0,0.25);
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
+    background: var(--color-secondary-white);
+    padding: 24px;
+    width: 480px; 
+    max-width: 95%;
+    border-radius: 6px;
+    box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
 }
 
+/* Style for the editable title input field (replaces H2) */
+.modal-title-input {
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--color-text-dark);
+    margin-bottom: 8px;
+    padding: 4px 8px;
+    border: 1px solid transparent;
+    background: transparent;
+    cursor: text;
+    transition: all 0.1s ease;
+    width: 100%; /* Ensure it spans the full width */
+}
+
+/* Hover/Focus state to indicate it's editable */
+.modal-title-input:hover {
+    background: #f4f5f7;
+    border-color: #dfe1e6;
+}
+
+.modal-title-input:focus {
+    background: var(--color-secondary-white);
+    border-color: var(--color-primary-blue);
+    outline: none;
+    box-shadow: 0 0 0 2px rgba(0, 121, 191, 0.3);
+}
+
+/* Hide the default H2 if you are replacing it with the input */
 .modal h2 {
-  font-size: 18px;
-  font-weight: 600;
-  color: #111827;
+    display: none;
 }
 
 .modal label {
-  font-size: 14px;
-  color: #374151;
-  margin-bottom: 2px;
+    font-size: 13px;
+    color: #5e6b82;
+    margin-bottom: 2px;
+    font-weight: 500;
 }
 
-.modal-input {
-  width: 100%;
-  padding: 8px;
-  font-size: 15px;
-  border: 1px solid #9ca3af;
-  border-radius: 6px;
-  background: #f3f4f6;
-  color: #111827;
+.modal-input, .modal-textarea {
+    width: 100%;
+    padding: 8px;
+    font-size: 15px;
+    border: 1px solid #dfe1e6;
+    border-radius: 3px;
+    background: var(--color-column-bg);
+    color: var(--color-text-dark);
 }
 
 .modal-textarea {
-  width: 100%;
-  height: 160px;
-  padding: 8px;
-  font-size: 14px;
-  border: 1px solid #9ca3af;
-  border-radius: 6px;
-  background: #f3f4f6;
-  resize: vertical;
-  color: #111827;
+    height: 180px;
+    resize: vertical;
 }
 
 .modal-buttons {
-  display: flex;
-  justify-content: flex-end;
-  gap: 10px;
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 10px;
 }
-
-.modal-buttons button {
-  padding: 6px 12px;
-  font-size: 14px;
-  border-radius: 6px;
-  border: none;
-  cursor: pointer;
-  font-weight: 500;
-}
-
-#modalSave {
-  background: #2563eb;
-  color: #f9fafb;
-}
-
-#modalSave:hover {
-  background: #1d4ed8;
-}
-
-#modalCancel {
-  background: #4b5563;
-  color: #f9fafb;
-}
-
-#modalCancel:hover {
-  background: #374151;
-}
-
-.modal * {
-  cursor: default !important;
-}
-
-.card-edit-btn {
-  margin-left: 6px;
-  font-size: 12px;
-  background: #3b82f6;
-  color: #fff;
-  border: none;
-  border-radius: 4px;
-  padding: 2px 6px;
-  cursor: pointer;
-}
-
-.card-edit-btn:hover {
-  background: #2563eb;
-}
-
